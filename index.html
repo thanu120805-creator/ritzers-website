@@ -47,7 +47,7 @@ footer{background:var(--navy);color:var(--cream);padding:54px 0 25px}.footer-top
 .film-pin{position:sticky;top:82px;height:calc(100svh - 82px);display:flex;flex-direction:column;justify-content:center;gap:clamp(16px,3vh,32px);overflow:hidden;background:radial-gradient(ellipse at 50% 65%,#2b2742,var(--navy) 65%)}
 .film-head,.film-foot,.film-screen{width:min(1100px,90vw,calc((100svh - 340px)*1.767));min-width:min(100%,320px);margin:0 auto}
 .film-head h2{font:800 clamp(2rem,4.6vw,4.2rem)/1.08 var(--display);letter-spacing:-.04em;margin:0;min-height:1.1em}
-.film-head h2 span{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-right:.24em}
+.film-head h2 span{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em}
 .film-head h2 i{display:inline-block;font-style:normal;animation:word .8s calc(var(--w)*.08s) cubic-bezier(.2,.8,.2,1) both}
 @keyframes word{from{transform:translateY(115%)}}
 .film-screen{position:relative;aspect-ratio:848/480;border-radius:22px;overflow:hidden;border:1px solid #ffffff24;box-shadow:0 50px 100px -40px #000,0 0 120px -50px var(--orange);transform:scale(calc(.82 + var(--p,0)*.18))}
@@ -61,6 +61,22 @@ body:after{content:'';position:fixed;inset:0;z-index:90;pointer-events:none;opac
 .cta{background:radial-gradient(circle at var(--x,30%) var(--y,30%),#ff8a66,var(--orange) 45%)}
 @media(max-width:640px){.film{height:200vh}.film-pin{top:70px;height:calc(100svh - 70px)}.film-head,.film-screen,.film-foot{width:92vw}.film-foot button{font-size:0;height:12px}}
 @media(prefers-reduced-motion:reduce){.film{height:auto}.film-pin{position:static;height:auto;padding:60px 0}.film-screen{transform:none}}
+
+/* Cinematic split */
+.film{height:auto;background:#101827}
+.film-pin{position:relative;top:0;height:auto;min-height:calc(100svh - 82px);display:grid;grid-template-columns:minmax(0,38fr) minmax(0,62fr);grid-template-rows:1fr auto;gap:0;padding:0;background:#101827}
+.film-text{align-self:center;padding:40px 0 40px 6vw;position:relative;z-index:2}
+.film-head,.film-screen,.film-foot{width:auto;min-width:0;margin:0}
+.film-head h2{font-weight:600;font-size:clamp(2.2rem,3.7vw,4.2rem);line-height:1.12;letter-spacing:-.035em;min-height:2.3em;display:flex;flex-wrap:wrap;align-content:flex-end;column-gap:.24em}
+.film-sub{color:#b9bfcc;max-width:340px;min-height:3.4em;margin:22px 0 32px;font-size:1.02rem;animation:fade .9s both}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}}
+.film-cta{display:inline-block;padding:15px 28px;border:1px solid #ffffff45;border-radius:99px;font-size:.82rem;font-weight:600;transition:background .3s,border-color .3s,color .3s}
+.film-cta:hover{background:var(--orange);border-color:var(--orange);color:var(--navy)}
+.film-screen{align-self:center;transform:none;border:0;border-radius:0;box-shadow:none;overflow:hidden}
+.film-screen video{transform-origin:70% 50%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24%),linear-gradient(transparent,#000 12%,#000 88%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 24%),linear-gradient(transparent,#000 12%,#000 88%,transparent);mask-composite:intersect}
+.film-sound{right:3vw;bottom:13%}
+.film-foot{grid-column:1/-1;padding:0 6vw 28px;gap:14px}
+@media(max-width:900px){.film-pin{top:0;height:auto;grid-template-columns:minmax(0,1fr);grid-template-rows:auto;min-height:calc(100svh - 70px);align-content:center;padding:24px 0}.film-screen{order:-1;width:100%}.film-screen video{-webkit-mask-image:linear-gradient(transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(transparent,#000 10%,#000 90%,transparent)}.film-text{padding:20px 6vw 28px}.film-foot{width:auto;padding:0 6vw}}
 </style>
 </head>
 <body>
@@ -72,7 +88,7 @@ body:after{content:'';position:fixed;inset:0;z-index:90;pointer-events:none;opac
 <a class="nav-cta" href="#contact">LET'S TALK <span>↗</span></a></div></header>
 <main>
 <section class="film" aria-label="The Ritzers film"><div class="film-pin">
-<div class="film-head"><h2 id="filmTitle">It starts as a sketch.</h2></div>
+<div class="film-text"><div class="film-head"><h2 id="filmTitle">It starts as a sketch.</h2></div><p class="film-sub" id="filmSub">A single mark on paper, and an idea begins to take shape.</p><a class="film-cta" href="#contact">Start a project</a></div>
 <div class="film-screen"><video id="film" src="ritzers-hero.mp4" muted loop playsinline preload="auto"></video><button class="film-sound" type="button">Sound on</button></div>
 <div class="film-foot"><button type="button">Sketch</button><button type="button">Identity</button><button type="button">Website</button><button type="button">Mobile</button><button type="button">Print</button><button type="button">Reality</button></div>
 </div></section>
@@ -107,7 +123,7 @@ const starts=[0,2.4,4.6,6.2,7.6,9.8],lines=['It starts as a sketch.','Then it be
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let cur=-1,ready=false,visible=true;
 const play=()=>{if(ready&&visible&&!calm)v.play().catch(()=>{})};
-function show(i){cur=i;title.innerHTML=lines[i].split(' ').map((w,n)=>`<span><i style="--w:${n}">${w}</i></span>`).join(' ');btns.forEach((b,n)=>b.classList.toggle('on',n===i))}
+function show(i){cur=i;title.innerHTML=lines[i].split(' ').map((w,n)=>`<span><i style="--w:${n}">${w}</i></span>`).join(' ');btns.forEach((b,n)=>b.classList.toggle('on',n===i));const sub=document.getElementById('filmSub');sub.textContent=['A single mark on paper, and an idea begins to take shape.','Colour, type and character, brought together as one identity.','A digital home designed to look sharp and work hard.','Just as clear and considered on the screen in your pocket.','Cards, stationery and the details people hold on to.','Your vision, our creation.'][i];sub.style.animation='none';sub.offsetWidth;sub.style.animation=''}
 (function tick(){
  if(!ready){const c=intro&&getComputedStyle(intro);if(!c||c.display==='none'||c.visibility==='hidden'){ready=true;show(0);play()}}
  if(ready){const t=v.currentTime;let i=starts.length-1;while(t<starts[i])i--;if(i!==cur)show(i);
@@ -116,6 +132,10 @@ function show(i){cur=i;title.innerHTML=lines[i].split(' ').map((w,n)=>`<span><i 
 btns.forEach((b,n)=>b.onclick=()=>{v.currentTime=starts[n]+.01;v.play()});
 snd.onclick=()=>{v.muted=!v.muted;snd.textContent=v.muted?'Sound on':'Sound off';v.play()};
 if(calm)v.controls=true;
+const fail=()=>{const m=document.createElement('p');m.style.cssText='position:absolute;inset:0;margin:0;display:grid;place-content:center;text-align:center;padding:20px;background:#151320';m.textContent='Video not found: '+v.src;v.parentNode.appendChild(m)};
+const online='https://thanu120805-creator.github.io/ritzers-website/ritzers-hero.mp4';
+const retry=()=>{if(v.src===online)return fail();v.src=online;v.load();play()};
+v.addEventListener('error',retry);if(v.error)retry();
 new IntersectionObserver(([e])=>{visible=e.isIntersecting;visible?play():v.pause()}).observe(sec);
 const grow=()=>{const r=sec.getBoundingClientRect();sec.style.setProperty('--p',Math.min(1,Math.max(0,(82-r.top)/(innerHeight*.7))))};
 addEventListener('scroll',grow,{passive:true});grow();
